@@ -11,28 +11,34 @@ Moki & Julio · 2026 · version 1.1.1
 
 ## In plain words
 
-A quantum system is described by its **Hamiltonian**: the list of its energy levels (its **spectrum**) and how they are
-arranged. Nothing in that description says "this is part A and that is part B". **Quantum mereology** asks whether the
-Hamiltonian alone singles out a split into subsystems. A widely used rule is **minimal interaction**: choose the split
-whose parts interact the least.
+**The big question.** A quantum system does not come with labelled parts. Its **Hamiltonian**, the list of its energy
+levels (its **spectrum**) and how they are arranged, never says "this is part A and that is part B". A widely used rule,
+**minimal interaction**, picks the split whose parts interact least, but it has many local winners: splits that no
+small change can improve. We call them **stable** (the paper says "local optima"). Which splits are stable?
 
-That rule has many local winners: splits that cannot be improved by any small change. We call them **stable** here; the
-paper says "local optima". In symplectic geometry (a branch of geometry whose language the paper uses), the interaction
-cost is smallest exactly where a related quantity, the squared size of a "moment map", is largest (both terms are in
-"Words you will meet"). So the question becomes: where are the local maxima of that quantity?
+**The picture.** A hotel with three floors and three wings has nine rooms. Split a 9-level system into two 3-level parts
+and give each energy a room: its floor is the state of the first part, its wing the state of the second. Now ask an
+accountant to explain the energies as simply as possible, as a surcharge per floor plus a surcharge per wing (the best
+such fit). Our test: the split is stable **exactly when that fit ranks the rooms in the same order as the energies**.
+Some orders can never pass: no surcharges rank the rooms 126 / 347 / 589 (floor by floor), and three inequalities that
+add up to "something < itself" prove it. **Where the picture breaks.** Quantum mechanics allows far more than handing
+out rooms, because states can be mixed together. A known result of Biliotti, with a one-line consequence recorded in
+the paper, shows that every stable split is such a room assignment once the states inside each part are suitably mixed
+among themselves.
 
-![Picture icon](brand/icon-picture.svg) **The idea in one picture.** Split a 6-level system into a 2-level part and a 3-level part, and think of a
-2 x 3 grid of seats, one row per state of the first part and one column per state of the second. Seat each energy level
-in one cell. **Where the picture breaks.** Quantum mechanics allows far more than seatings, because the states of the
-system can be mixed together in any (unitary) way, not just reseated. A known result of Biliotti, with a one-line
-corollary recorded in the paper, shows that every stable split is a seating of this kind once the states inside each
-part are suitably mixed among themselves (a "change of basis" inside each part).
+**The surprise.** McConnell and Jennings had counted by computer the patterns of the least-correlated split for small
+grids: 1, 5, 14, 42 and 18 (2x2, 2x3, 2x4, 2x5, 3x3). They are exactly the numbers of orders that floor-plus-wing pricing can produce, Klyachko's **cubicles**, once a grid and its mirror image count as one split when both parts have the same size: at 3x3, 36 of the 42 orders pass and pair up into 18; at 2x2, both orders pass and pair up into 1. This takes a test of the same kind for mutual information (how much knowing one part tells you
+about the other) and a classical result of Jevtic, Jennings and Rudolph (the least-correlated state is always a room assignment).
 
-What we found, **for a simple spectrum**: an exact test that says which seatings are stable (Theorems 1 and 2). For two
-parts, a test of the same kind classifies the splits that leave the parts least correlated (mutual information).
-Combined with the classical result of Jevtic, Jennings and Rudolph that the least-correlated state is always a seating,
-it explains the counts 1, 5, 14, 42, 18 for grids 2x2, 2x3, 2x4, 2x5 and 3x3, which McConnell and Jennings had computed
-numerically. Degenerate spectra (two or more equal energies) stay open. The proofs are complete and in the paper.
+**What was missing.** McConnell and Jennings found the counts by computer and gave no explanation of why those numbers.
+
+**Where we are.** For a **simple** spectrum (no two energy levels equal) we prove the exact test (Theorems 1 and 2) and
+the explanation of the counts. The proofs are complete and in the paper, which independent reviewers read adversarially
+before release; this is not journal peer review. Equal energies stay open; full limits below.
+
+**Why it matters.** Whether a quantum system picks out its own parts is a foundational question; for this rule, a count found only by computer becomes a theorem, with a test you can do by hand on a small grid.
+
+**If you want to build on this.** Test your own grid: the short script under "Reproduce and reuse" looks for row and column numbers that produce your order and checks any it finds in exact integer arithmetic; if it finds none, it searches for up to four inequalities that rule the order out. On the worked example it prints `([0, 3, 6], [0, 1, 2])`, `None`, then the three inequalities.
 
 ![All 42 rankings of a 3 x 3 grid: 36 outlined in blue can be stable splits, 6 outlined in orange never can](figures/grids_3x3.svg)
 
