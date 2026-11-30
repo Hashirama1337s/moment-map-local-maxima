@@ -11,34 +11,19 @@ Moki & Julio · 2026 · version 1.1.1
 
 ## In plain words
 
-**The big question.** A quantum system does not come with labelled parts. Its **Hamiltonian**, the list of its energy
-levels (its **spectrum**) and how they are arranged, never says "this is part A and that is part B". A widely used rule,
-**minimal interaction**, picks the split whose parts interact least, but it has many local winners: splits that no
-small change can improve. We call them **stable** (the paper says "local optima"). Which splits are stable?
+**The big question.** A quantum system does not come with labelled parts: its description never says "this is part A and that is part B". A widely used rule picks the split whose parts interact least, but it has many local winners, splits that no small change can improve. We call them **stable**. Which splits are stable?
 
-**The picture.** A hotel with three floors and three wings has nine rooms. Split a 9-level system into two 3-level parts
-and give each energy a room: its floor is the state of the first part, its wing the state of the second. Now ask an
-accountant to explain the energies as simply as possible, as a surcharge per floor plus a surcharge per wing (the best
-such fit). Our test: the split is stable **exactly when that fit ranks the rooms in the same order as the energies**.
-Some orders can never pass: no surcharges rank the rooms 126 / 347 / 589 (floor by floor), and three inequalities that
-add up to "something < itself" prove it. **Where the picture breaks.** Quantum mechanics allows far more than handing
-out rooms, because states can be mixed together. A known result of Biliotti, with a one-line consequence recorded in
-the paper, shows that every stable split is such a room assignment once the states inside each part are suitably mixed
-among themselves.
+**The picture.** A hotel with three floors and three wings has nine rooms. Split a 9-level system into two 3-level parts and give each energy a room: its floor is the state of the first part, its wing the state of the second. Now ask an accountant to explain the energies as simply as possible, as a surcharge per floor plus a surcharge per wing. Our test: the split is stable **exactly when that best fit ranks the rooms in the same order as the energies**. Some orders no surcharges can ever produce, and three inequalities that add up to "something < itself" prove it. **Where the picture breaks.** Quantum states can be mixed together, not just handed rooms; a known result of Biliotti, with a one-line consequence in the paper, shows every stable split is a room assignment once each part's own states are suitably mixed.
 
-**The surprise.** McConnell and Jennings had counted by computer the patterns of the least-correlated split for small
-grids: 1, 5, 14, 42 and 18 (2x2, 2x3, 2x4, 2x5, 3x3). They are exactly the numbers of orders that floor-plus-wing pricing can produce, Klyachko's **cubicles**, once a grid and its mirror image count as one split when both parts have the same size: at 3x3, 36 of the 42 orders pass and pair up into 18; at 2x2, both orders pass and pair up into 1. This takes a test of the same kind for mutual information (how much knowing one part tells you
-about the other) and a classical result of Jevtic, Jennings and Rudolph (the least-correlated state is always a room assignment).
+**The surprise.** McConnell and Jennings had counted by computer the patterns of the least-correlated split for small grids: 1, 5, 14, 42 and 18. They are exactly the numbers of orders that floor-plus-wing pricing can produce, Klyachko's **cubicles**, with a grid and its mirror image counted once when both parts have the same size.
 
-**What was missing.** McConnell and Jennings found the counts by computer and gave no explanation of why those numbers.
+**What was missing.** McConnell and Jennings gave no explanation of why those numbers.
 
-**Where we are.** For a **simple** spectrum (no two energy levels equal) we prove the exact test (Theorems 1 and 2) and
-the explanation of the counts. The proofs are complete and in the paper, which independent reviewers read adversarially
-before release; this is not journal peer review. Equal energies stay open; full limits below.
+**Where we are.** For systems with no two energy levels equal, we prove the exact test and the explanation of the counts. The proofs are in the paper, which independent reviewers read adversarially before release; not journal peer review. Equal energies stay open; full limits below.
 
-**Why it matters.** Whether a quantum system picks out its own parts is a foundational question; for this rule, a count found only by computer becomes a theorem, with a test you can do by hand on a small grid.
+**Why it matters.** For this rule, a count found only by computer becomes a theorem you can test by hand.
 
-**If you want to build on this.** Test your own grid: the short script under "Reproduce and reuse" looks for row and column numbers that produce your order and checks any it finds in exact integer arithmetic; if it finds none, it searches for up to four inequalities that rule the order out. On the worked example it prints `([0, 3, 6], [0, 1, 2])`, `None`, then the three inequalities.
+**If you want to build on this.** Try your own grid with the short script under "Reproduce and reuse": it searches for floor and wing numbers that produce your order, checking any it finds exactly, or for up to four inequalities that rule the order out.
 
 ![All 42 rankings of a 3 x 3 grid: 36 outlined in blue can be stable splits, 6 outlined in orange never can](figures/grids_3x3.svg)
 
@@ -63,7 +48,9 @@ conjugation; P the orthogonal projection onto the Hermitian part of Lie(K) plus 
   spectrum, the local minima of mutual information are the classical states whose probabilities are ordered like the
   product of their own marginals: Klyachko's cubicles.
 - **Theorem 4 and Corollary 5.** Every cubicle is the unique global-minimiser class on a nonempty open set of spectra,
-  for both functionals; with Jevtic-Jennings-Rudolph this identifies the counts 1, 5, 14, 42, 18 with cubicle counts.
+  for both functionals; with Jevtic-Jennings-Rudolph (the least-correlated state is always classical, a "seating" of the
+  energies in the grid) this identifies McConnell and Jennings's numerical counts 1, 5, 14, 42, 18 (grids 2x2, 2x3, 2x4,
+  2x5, 3x3) with cubicle counts, a grid and its transpose counted once when both parts have the same size.
   Appendix A gives exact Farkas certificates for the six non-realizable 3x3 tableaux; Appendix B exact integer witnesses.
 - **v1.1, Addendum C.** One spectrum cannot make all 3,330 realms of 4x4 stable at once, nor all 516 of five qubits; it
   can at 2x3, 2x4, 2x5, 3x3 and three and four qubits. The 4x4 maximum lies in [1209, 2845]. Every answer has an
