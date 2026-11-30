@@ -6,7 +6,7 @@
 
 Moki & Julio · 2026 · version 1.1.1
 
-**Read** [PAPER.md](PAPER.md) · **Numbers** [SUPPLEMENT.md](SUPPLEMENT.md) · **New in v1.1** [ADDENDUM-C.md](ADDENDUM-C.md),
+**Read** [PAPER.md](PAPER.md) · **PDF** [paper.pdf](paper.pdf) · **Numbers** [SUPPLEMENT.md](SUPPLEMENT.md) · **New in v1.1** [ADDENDUM-C.md](ADDENDUM-C.md),
 [ADDENDUM-D.md](ADDENDUM-D.md)
 
 ## In plain words
