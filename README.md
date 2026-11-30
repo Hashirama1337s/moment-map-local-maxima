@@ -19,7 +19,7 @@ Moki & Julio · 2026 · version 1.1.1
 
 **What was missing.** McConnell and Jennings gave no explanation of why those numbers.
 
-**Where we are.** For systems with no two energy levels equal, we prove the exact test and the explanation of the counts. The proofs are in the paper, which independent reviewers read adversarially before release; not journal peer review. Equal energies stay open; full limits below.
+**Where we are.** For systems with no two energy levels equal, we prove the exact test and the explanation of the counts. The proofs are in the paper, which independent AI referee seats read adversarially before release; not journal peer review. Equal energies stay open; full limits below.
 
 **Why it matters.** For this rule, a count found only by computer becomes a theorem you can test by hand.
 
