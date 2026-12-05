@@ -236,6 +236,7 @@ Release note - v1.1.1: adds Open doors and figures; no change to the certified r
 ## Related projects
 
 - [certified-qubit-peel](https://github.com/Hashirama1337s/certified-qubit-peel): a published qubit-building search, checked against certified best splits
+- [time-blind-twin](https://github.com/Hashirama1337s/time-blind-twin): why time-blind data cannot tell a split of a quantum system into parts from its mirror image
 - All projects: [the Moki & Julio lab map](https://github.com/Hashirama1337s)
 
 ---
