@@ -122,7 +122,7 @@ qubit splits, branch-and-bound over partial tableaux, LP-pruned coherent-order e
 ## Honesty record
 
 The supplement keeps the failures and corrections made during this work (S8), the cross-check tolerances actually
-observed (S3-S4), and the material cut from the main text with the reason (S7). The paper was read adversarially by
+observed (S3-S4), and the material cut from the main text with the reason (S7). The paper was read critically by
 independent reviewers before release; this is not journal peer review.
 
 Nothing in it should be relied on without reading the proofs; they are complete and

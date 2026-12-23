@@ -13,9 +13,9 @@ Moki & Julio · 2026 · version 1.1.1
 
 ## In plain words
 
-**The question.** A quantum system does not come with labelled parts. Nothing in it says "this is part A and that is part B". A widely used rule picks the split whose parts disturb each other least, but many splits are local winners that no small change can improve. Which ones?
+**The question.** A quantum system does not come with labelled parts. Nothing in it says "this is part A and that is part B". A widely used rule picks the split whose parts disturb each other least, but many splits are local bests that no small change can improve. Which ones?
 
-**The analogy.** Think of a hotel with three floors and three wings: nine rooms for nine energies. Ask an accountant to explain the energies as a surcharge per floor plus a surcharge per wing. The split is a local winner exactly when that best simple fit ranks the rooms in the same order as the energies.
+**The analogy.** Think of a hotel with three floors and three wings: nine rooms for nine energies. Ask an accountant to explain the energies as a surcharge per floor plus a surcharge per wing. The split is a local best exactly when that best simple fit ranks the rooms in the same order as the energies.
 
 **The surprise.** McConnell and Jennings had counted the best-split patterns for five small grids by computer: 1, 5, 14, 42 and 18. Those are exactly the numbers of orders that floor-plus-wing pricing can produce, with a square grid and its mirror image counted once.
 
@@ -27,12 +27,12 @@ Moki & Julio · 2026 · version 1.1.1
 
 **Magic-trick line.** Three small inequalities that add up to "something is less than itself" rule a split out for good.
 
-**Ceiling line.** Equal energies stay open, and for two four-level parts the largest number of winners one list of energies can have is only known to lie between 1,209 and 2,845.
+**Ceiling line.** Equal energies stay open, and for two four-level parts the largest number of local bests one list of energies can have is only known to lie between 1,209 and 2,845.
 
 <details>
 <summary><b>The longer story: credits, exact numbers and every miss</b></summary>
 
-**The question.** A quantum system does not come with labelled parts: its description never says "this is part A and that is part B". A widely used rule picks the split whose parts interact least, but it has many local winners, splits that no small change can improve. We call them **stable**. Which splits are stable?
+**The question.** A quantum system does not come with labelled parts: its description never says "this is part A and that is part B". A widely used rule picks the split whose parts interact least, but it has many local bests, splits that no small change can improve. We call them **stable**. Which splits are stable?
 
 **The analogy.** A hotel with three floors and three wings has nine rooms. Split a 9-level system into two 3-level parts and give each energy a room: its floor is the state of the first part, its wing the state of the second. Now ask an accountant to explain the energies as simply as possible, as a surcharge per floor plus a surcharge per wing. Our test: the split is stable **exactly when that best fit ranks the rooms in the same order as the energies**. Some orders no surcharges can ever produce, and three inequalities that add up to "something < itself" prove it. Where the picture breaks: quantum states can be mixed together, not just handed rooms; a known result of Biliotti, with a one-line consequence in the paper, shows every stable split is a room assignment once each part's own states are suitably mixed.
 
@@ -40,7 +40,7 @@ Moki & Julio · 2026 · version 1.1.1
 
 **What nobody knew.** Why those numbers: McConnell and Jennings found them numerically and gave no explanation. This paper proves the identification; what is still open is listed, as open according to this paper, under "Open doors".
 
-**Where we are.** For systems with no two energy levels equal, the exact test and the explanation of the counts are proved in the paper; the six 3 x 3 orders that can never be stable each come with an exact certificate. No numerical result is used in any proof, and the paper was read adversarially by independent reviewers before release; this is not journal peer review. Two later addenda each ran a test whose predictions were written down and hashed before the run. In the first, all three predictions held, among them that no single list of 16 energies makes all 3,330 kinds of stable 4 x 4 split stable at once; the best list found so far reaches 1,209. In the second, a cold-limit rule picked the exact winning split in 199 of 200, 200 of 200, 50 of 50 and 50 of 50 cases. The misses stay on the record: a tie threshold in that test was too coarse and was replaced by an amendment, also hashed before the scored run; a blind re-implementation found the true winner outside the rule's set in 3 of 300 and 3 of 100 random cases at that temperature (all six moved into it when colder); and earlier cold winners computed in ordinary computer precision agreed with the exact ones in only 79.5%, 19.5%, 2% and 0% of the four sets, which is why exact arithmetic was needed.
+**Where we are.** For systems with no two energy levels equal, the exact test and the explanation of the counts are proved in the paper; the six 3 x 3 orders that can never be stable each come with an exact certificate. No numerical result is used in any proof, and the paper was read critically by independent reviewers before release; this is not journal peer review. Two later addenda each ran a test whose predictions were written down and hashed before the run. In the first, all three predictions held, among them that no single list of 16 energies makes all 3,330 kinds of stable 4 x 4 split stable at once; the best list found so far reaches 1,209. In the second, a cold-limit rule picked the exact least-correlated split in 199 of 200, 200 of 200, 50 of 50 and 50 of 50 cases. The misses stay on the record: a tie threshold in that test was too coarse and was replaced by an amendment, also hashed before the scored run; a blind re-implementation found the true least-correlated split outside the rule's set in 3 of 300 and 3 of 100 random cases at that temperature (all six moved into it when colder); and earlier cold-limit answers computed in ordinary computer precision agreed with the exact ones in only 79.5%, 19.5%, 2% and 0% of the four sets, which is why exact arithmetic was needed.
 
 **Why it matters.** For this rule, a count found only by computer becomes a theorem you can test by hand.
 
@@ -102,7 +102,7 @@ Full technical record: [TECHNICAL.md](TECHNICAL.md).
   not a theorem.
 - Addendum D: a finer leading-order tie-break formula (Conjecture D3) is tested, not proved.
 - Numerics (Hessian cross-checks, censuses, timings, branch-and-bound, greedy ratios) are not used in any proof.
-- The paper was read adversarially by independent reviewers before release; this is not journal peer review.
+- The paper was read critically by independent reviewers before release; this is not journal peer review.
 
 ## How it works
 
@@ -113,7 +113,7 @@ for each cell, take its row's average plus its column's average minus the averag
 **exactly when the fit puts the cells in the same order as the energies do**.
 
 So the only orders that can ever be stable are orders that some "row number plus column number" can produce. Those
-orders have a name, **Klyachko's cubicles** (also called realizable standard Young tableaux), and each one is the winning
+orders have a name, **Klyachko's cubicles** (also called realizable standard Young tableaux), and each one is the best
 pattern for some list of energies. Counting them gives the McConnell-Jennings numbers.
 
 ```mermaid
@@ -235,9 +235,9 @@ Questions this paper leaves open, with pointers to the files that help someone s
   paper (listed under "Not settled" in Section 4 of [ADDENDUM-C.md](ADDENDUM-C.md)). *Start here:* the exact certificates
   and the 1,209-split spectrum written by `theory/d5lp_export.py`, checked by `theory/check_d5.py`. *Ceiling:* the exact
   maximum for 4 x 4 and for five qubits, a clean counting problem about the realizable tableaux counted in OEIS A211400.
-- **A formula for which split wins near absolute zero.** Addendum D proves that the least-correlated split of a cold
+- **A formula for which split is least correlated near absolute zero.** Addendum D proves that the least-correlated split of a cold
   system lies in a set that can still hold many arrangements (234 of 12,012 classes at 4 x 4, on average for random
-  spectra). Conjecture D3 gives a formula that picks one; it picked the exact winner in all 500 test cases, but the remainder
+  spectra). Conjecture D3 gives a formula that picks one; it picked the exact answer in all 500 test cases, but the remainder
   of the expansion behind it has not been bounded, so it is not proved. *Status:* open according to this paper (Conjecture
   D3 in [ADDENDUM-D.md](ADDENDUM-D.md), marked "tested, not proved"). *Start here:* the exact, high-precision test of
   Addendum D, Section 3 (`theory/d13_cold.py`, `theory/d13_cold_verdict.py`). *Ceiling:* a proved rule for the

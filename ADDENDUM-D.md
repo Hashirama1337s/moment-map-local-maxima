@@ -8,12 +8,12 @@
 Take a quantum system in thermal equilibrium and ask which way of splitting it into two parts leaves the parts least
 correlated (lowest mutual information). At high temperature the answer is the split with the least interaction energy. As
 the system cools, the answer changes. Here we prove what it becomes near absolute zero. Only the lowest few energy levels
-matter. Correlation dies off like exp(-X / temperature), and the winning split is the one that makes X largest. X is the
+matter. Correlation dies off like exp(-X / temperature), and the least-correlated split is the one that makes X largest. X is the
 smaller of two energies: the first level that excites both parts at once, and the sum of the two single excitations. Both
 are counted from the ground state. In practice: put the lowest levels along one row (the excitations of one part alone),
 the next ones down one column (the other part alone), and keep the first level that excites both parts as high as
 possible. A finer leading-order formula also breaks the ties left by this rule. It is not proved, but it picked the exact
-winner in all 500 test cases, computed with 277-386-digit arithmetic.
+answer in all 500 test cases, computed with 277-386-digit arithmetic.
 
 ## 1. Setting
 
@@ -42,7 +42,7 @@ If moreover e_11 != e_10 + e_01, there is beta_T such that for beta >= beta_T
 
 So, under this condition, -(1/beta) ln I_T(beta) -> X_T.
 
-**Corollary D2 (cold winner).** Assume e_11 != e_10 + e_01 for every T (true off finitely many hyperplanes of spectra).
+**Corollary D2 (cold minimiser).** Assume e_11 != e_10 + e_01 for every T (true off finitely many hyperplanes of spectra).
 Then there is beta_0 such that for every beta > beta_0, every global minimiser of I on the unitary orbit of rho_beta is, up
 to local unitaries and SWAP, a tableau T with X_T = X* := max_T X_T. Moreover
 
@@ -85,7 +85,7 @@ cells can come, so s <= m + n - 1. Both bounds are reached together by the hook 
 X_T = min(e_s, e_1 + e_r) <= min(e_{m+n-1}, e_1 + e_{max(m,n)}), with equality for the hook. □
 
 **Remark.** The argmax-X set can contain many tableaux. At 4x4 it holds 234 of 12,012 classes on average for GUE spectra
-and 462 for the Ising family below. D2 places the cold winner in this set; it does not pick one member.
+and 462 for the Ising family below. D2 places the cold minimiser in this set; it does not pick one member.
 
 **Conjecture D3 (leading-order tie-break; tested, not proved).** For generic spectra and large beta, the minimiser is the
 argmin over tableaux of
@@ -103,11 +103,11 @@ the remainder uniformly over the near-ties it is meant to break.
   - 50 GUE spectra at 4x4 (12,012 classes);
   - 50 spectra of a 4-site mixed-field Ising chain at 4x4.
 - **Exact computation.** For each instance, I was computed exactly for every class at beta = 50, 100 and 200 in
-  arbitrary-precision arithmetic, with 277-386 significant digits at beta = 200. The winner is the exact argmin.
+  arbitrary-precision arithmetic, with 277-386 significant digits at beta = 200. The minimiser is the exact argmin.
 - **Controls.**
   - At beta = 1, on the first 5 instances of each set, the multi-precision I agrees with double precision to 1.5e-12
     relative.
-  - Winner and runner-up at beta = 200, recomputed with 60 more digits, keep their order. Winner-runner-up gaps go down to
+  - The best and second-best classes at beta = 200, recomputed with 60 more digits, keep their order. The gaps between them go down to
     10^-152 relative.
   - The 4x4 inputs match the stored instances bit for bit.
 - **Pre-registration.** Predictions and bars were written and hashed before the run (`prereg/BAR-D13C.md`, sha256
@@ -116,22 +116,22 @@ the remainder uniformly over the near-ties it is meant to break.
   matters. Under the original threshold, 7, 199, 50 and 50 instances would have been excluded as ties, which would have left P1
   and P2 unscoreable at 4x4. The new rule counts a tie only when the order is not resolved at the working precision.
 
-| set | classes | winner in argmax-X set (P1) | chance level | winner = argmin I_lead (P2) | max abs(I/I_lead - 1) (P3) |
+| set | classes | minimiser in argmax-X set (P1) | chance level | minimiser = argmin I_lead (P2) | max abs(I/I_lead - 1) (P3) |
 |---|---|---|---|---|---|
 | 2x4 GUE (200) | 14 | 199/200 | 0.090 | 200/200 | 3.7e-7 |
 | 3x3 GUE (200) | 21 | 200/200 | 0.154 | 200/200 | 1.8e-5 |
 | 4x4 GUE (50) | 12,012 | 50/50 | 0.019 | 50/50 | 4.7e-8 |
 | 4x4 Ising (50) | 12,012 | 50/50 | 0.038 | 50/50 | < 1e-15 |
 
-- **The one P1 miss** (2x4, GUE seed 126) is consistent with D2. That instance's best X is only 0.0037 above the winner's, so
-  beta (X* - X_T) = 0.73 at beta = 200; the asymptotic regime starts later. I_lead still picks the exact winner there.
+- **The one P1 miss** (2x4, GUE seed 126) is consistent with D2. That instance's best X is only 0.0037 above the minimiser's, so
+  beta (X* - X_T) = 0.73 at beta = 200; the asymptotic regime starts later. I_lead still picks the exact minimiser there.
 - **Hook formula.** The closed form for X* in D2 matches the enumerated maximum in all 500 instances.
 - **Finite temperature.** beta = 200 is not "cold enough" for every spectrum. An independent re-implementation, written blind
-  from the statement, found the exact beta = 200 winner outside the argmax-X set in 3 of 300 random 2x4 spectra and 3 of 100
-  2x5 spectra (0 of 300 at 3x3). In those cases the winner's X was 0.003-0.015 below X*, and all six moved into the set by
-  beta = 4000. The same re-implementation agreed with the test above at 3x3 and 4x4 (40 of 40 winners in the argmax-X set and
+  from the statement, found the exact beta = 200 minimiser outside the argmax-X set in 3 of 300 random 2x4 spectra and 3 of 100
+  2x5 spectra (0 of 300 at 3x3). In those cases the minimiser's X was 0.003-0.015 below X*, and all six moved into the set by
+  beta = 4000. The same re-implementation agreed with the test above at 3x3 and 4x4 (40 of 40 minimisers in the argmax-X set and
   equal to the I_lead argmin).
-- **Earlier double-precision cold winners.** Computed at beta = 100, they agree with the exact beta = 100 winners in only
+- **Earlier double-precision cold minimisers.** Computed at beta = 100, they agree with the exact beta = 100 minimisers in only
   79.5% / 19.5% / 2% / 0% of the four sets. The cause is cancellation, not underflow. I is a difference of entropies that agree
   beyond double precision. Example: 4x4 GUE seed 0 at beta = 100 (`theory/d13_cancellation_demo.py`). The exact I of the 12,012
   classes ranges from 2e-76 to 5e-41, while the joint entropy is 3e-24. The double-precision I is rounding noise between

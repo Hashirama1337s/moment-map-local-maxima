@@ -565,7 +565,7 @@ general-F extension (Lemma 5.6 and the alpha(l) = 0 case), and Theorems 3-4.
   *Status:* open according to this paper (Addendum C, Section 4, "Not settled"). *Ceiling:* the exact maxima, with
   certificates.
 - **Conjecture D3.** For generic spectra and large beta, the least-correlated class is conjectured to be the argmin of
-  I_lead, with I_T / I_lead -> 1 (Addendum D, Section 2); it matched the exact winner in all 500 instances of the
+  I_lead, with I_T / I_lead -> 1 (Addendum D, Section 2); it matched the exact minimiser in all 500 instances of the
   pre-registered test (Section 3), but the remainder is not bounded uniformly over near-ties. *Status:* open according to
   this paper (Addendum D, "tested, not proved"). *Ceiling:* a proof, giving the cold-limit least-correlated split for
   generic spectra.
