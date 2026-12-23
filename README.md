@@ -13,6 +13,25 @@ Moki & Julio · 2026 · version 1.1.1
 
 ## In plain words
 
+**The question.** A quantum system does not come with labelled parts. Nothing in it says "this is part A and that is part B". A widely used rule picks the split whose parts disturb each other least, but many splits are local winners that no small change can improve. Which ones?
+
+**The analogy.** Think of a hotel with three floors and three wings: nine rooms for nine energies. Ask an accountant to explain the energies as a surcharge per floor plus a surcharge per wing. The split is a local winner exactly when that best simple fit ranks the rooms in the same order as the energies.
+
+**The surprise.** McConnell and Jennings had counted the best-split patterns for five small grids by computer: 1, 5, 14, 42 and 18. Those are exactly the numbers of orders that floor-plus-wing pricing can produce, with a square grid and its mirror image counted once.
+
+**What nobody knew.** Why those numbers appear. They were found by computer, with no explanation given.
+
+**Where we are.** Proved for systems where no two energies are equal. The proof uses no approximate computer results, only exact whole-number checks. Two later tests, written down in advance, held up in their main predictions, and their misses are listed. Not yet reviewed by a human expert.
+
+**Why it matters.** A count found only by computer becomes a rule you can test by hand.
+
+**Magic-trick line.** Three small inequalities that add up to "something is less than itself" rule a split out for good.
+
+**Ceiling line.** Equal energies stay open, and for two four-level parts the largest number of winners one list of energies can have is only known to lie between 1,209 and 2,845.
+
+<details>
+<summary><b>The longer story: credits, exact numbers and every miss</b></summary>
+
 **The question.** A quantum system does not come with labelled parts: its description never says "this is part A and that is part B". A widely used rule picks the split whose parts interact least, but it has many local winners, splits that no small change can improve. We call them **stable**. Which splits are stable?
 
 **The analogy.** A hotel with three floors and three wings has nine rooms. Split a 9-level system into two 3-level parts and give each energy a room: its floor is the state of the first part, its wing the state of the second. Now ask an accountant to explain the energies as simply as possible, as a surcharge per floor plus a surcharge per wing. Our test: the split is stable **exactly when that best fit ranks the rooms in the same order as the energies**. Some orders no surcharges can ever produce, and three inequalities that add up to "something < itself" prove it. Where the picture breaks: quantum states can be mixed together, not just handed rooms; a known result of Biliotti, with a one-line consequence in the paper, shows every stable split is a room assignment once each part's own states are suitably mixed.
@@ -28,6 +47,8 @@ Moki & Julio · 2026 · version 1.1.1
 **Magic-trick line.** Three inequalities that add up to "something < itself" rule a split out for good, and a row of numbers found by computer, 1, 5, 14, 42, 18, turns out to count the orders a floor-plus-wing price list can make (a grid and its mirror image counted once).
 
 **Ceiling line.** Only spectra with no two energies equal; equal energies stay open. At 4 x 4 the largest number of stable splits one spectrum can hold is only bracketed, between 1,209 and 2,845, and the finer cold-limit tie-break formula is tested, not proved.
+
+</details>
 
 If you want to build on this, save the short script under "Reproduce and reuse" as `probe/mygrid.py` and put in your own grid: `find_witness` returns floor and wing numbers that produce your order (checked exactly) or `None`, and `find_pair_certificate` searches for up to four inequalities that rule it out.
 
