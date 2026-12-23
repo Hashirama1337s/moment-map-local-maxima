@@ -2,6 +2,8 @@
 
 **A quantum system does not come with built-in parts; for a simple spectrum (no two energy levels equal) we prove an exact test for which ways of splitting it are stable, and it explains counts McConnell and Jennings had found by computer.**
 
+![Ways to split a quantum world: Which ways of cutting a quantum system into parts are stable? All classified, when no two energy levels coincide.](brand/header.svg)
+
 [![DOI 10.5281/zenodo.23275890](brand/doi.svg)](https://doi.org/10.5281/zenodo.23275890) ![Licence: text and data CC BY 4.0, code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
 Moki & Julio · 2026 · version 1.1.1
